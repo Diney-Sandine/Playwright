@@ -20,7 +20,7 @@ with sync_playwright() as p:
     page.wait_for_selector("body > div > main > div > div.flex.w-full > div.w-full.wb\:w-\[67\%\].min-h-page.relative.wb\:bg-white > div.flex.flex-col.gap-3.wb\:mt-1.mt-3.wb\:w-full.wb\:px-5 > div > div > div:nth-child(1) > div > div > a > span")
 
     print("Extracting the score...")
-    score_element = page.query_selector("body > div > main > div > div.flex.w-full > div.w-full.wb\:w-\[67\%\].min-h-page.relative.wb\:bg-white > div.flex.flex-col.gap-3.wb\:mt-1.mt-3.wb\:w-full.wb\:px-5 > div > div > div:nth-child(1) > div > div > a > span")
+    score_element = page.query_selector("body > div > main > div > div.flex.w-full > div.w-full.wb\:w-\[67\%\].min-h-page.relative.wb\:bg-white > div.flex.flex-col.gap-3.wb\:mt-1.mt-3.wb\:w-full.wb\:px-5 > div > div > div:nth-child(1) > div > div > a > div.flex.flex-col.gap-3.my-2 > div:nth-child(1)")
 
     score_text = score_element.inner_text() if score_element else "Score not found"
     
