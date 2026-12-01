@@ -6,7 +6,7 @@ This project automates the extraction of live cricket scores from the [Cricbuzz]
 
 The automation launches a Chromium browser, navigates to Cricbuzz, waits for the required score element to load, extracts the match score, displays it in the terminal, captures a screenshot, and finally closes the browser.
 
-### 🎯 Project Workflow
+## 🎯 Project Workflow
 
 1. Launch the Chromium browser.
 2. Navigate to the Cricbuzz website.
@@ -17,8 +17,6 @@ The automation launches a Chromium browser, navigates to Cricbuzz, waits for the
 7. Save the screenshot as `cribuzz_score_screenshot.png`.
 8. Close the browser.
 
----
-
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
@@ -28,164 +26,69 @@ The automation launches a Chromium browser, navigates to Cricbuzz, waits for the
 | Chromium | Browser used for automation |
 | Datetime | Retrieve current date and time |
 
----
-
 ## 📦 Prerequisites
 
 - Python 3.9 or above
 - pip package manager
 - VS Code or any Python IDE
 
----
-
 ## ⚙️ Installation and Setup
 
 ### Step 1: Create a Virtual Environment
 
-```bash
-python -m venv venv
-```
+Create an isolated Python environment for the project.
 
 ### Step 2: Activate the Virtual Environment
 
-**Windows:**
+Activate the newly created virtual environment before installing the required dependencies.
 
-```bash
-venv\Scripts\activate
-```
+**Windows:** Use the virtual environment activation script.
 
-**Mac/Linux:**
-
-```bash
-source venv/bin/activate
-```
+**Mac/Linux:** Activate the environment using the appropriate shell command.
 
 ### Step 3: Install Playwright
 
-```bash
-pip install playwright
-```
+Install the Playwright Python package using pip.
 
 ### Step 4: Install Chromium Browser
 
-```bash
-playwright install chromium
-```
-
----
-
-## 💻 Python Implementation
-
-Create a Python file named:
-
-`cribuzz_score_bot.py`
-
-Add the following code:
-
-```python
-from playwright.sync_api import sync_playwright
-from datetime import datetime
-
-print("Starting the Playwright script...")
-print(f"Current date and time: {datetime.now()}")
-
-# Cribuzz score extract bot
-# Workflow:
-# Chromium browser --> Cricbuzz site --> Extract score
-# --> Display score --> Screenshot --> Save screenshot
-# --> Finally close the browser
-
-with sync_playwright() as p:
-
-    print("Launching the Chromium browser...")
-
-    browser = p.chromium.launch(headless=False)
-    # Set headless=True to run in the background
-
-    page = browser.new_page()
-
-    print("Navigating to the Cricbuzz website...")
-
-    page.goto("https://www.cricbuzz.com/")
-
-    print("Waiting for the score element to load...")
-
-    page.wait_for_selector(
-        "body > div.bg-cbLightGrayish.dark\\:bg-cbBkgDark.wb\\:max-w-5xl.wb\\:mx-auto.wb\\:mt-2.wb\\:mb-40.page-wrapper > div.w-full.mb-\\[5px\\].wb\\:block.hidden > div.w-full.text-white.bg-\\[\\#4a4a4a\\].text-xs.dark\\:bg-cbHdrBkgDark.flex.justify-between.items-center.h-10.relative > div.h-full.w-full.flex.items-center.justify-start > a:nth-child(1) > span"
-    )
-
-    # Adjust selector as needed
-
-    print("Extracting the score...")
-
-    score_element = page.query_selector(
-        ".cb-col.cb-col-100.cb-ltst-wgt-hdr"
-    )
-
-    score_text = (
-        score_element.inner_text()
-        if score_element
-        else "Score not found"
-    )
-
-    print(f"Current Score: {score_text}")
-
-    print("Taking a screenshot of the score...")
-
-    screenshot_path = "cribuzz_score_screenshot.png"
-
-    page.screenshot(path=screenshot_path)
-
-    print(f"Screenshot saved at: {screenshot_path}")
-
-    print("Closing the browser...")
-
-    browser.close()
-
-print("Playwright script completed.")
-```
-
----
+Install the Chromium browser required by Playwright.
 
 ## ▶️ How to Execute
 
-Run the following command in your terminal:
-
-```bash
-python cribuzz_score_bot.py
-```
-
-The Chromium browser will open automatically, navigate to Cricbuzz, extract the score, and save a screenshot.
-
----
+1. Open the project folder in VS Code or your preferred Python IDE.
+2. Activate the virtual environment.
+3. Ensure Playwright and Chromium are installed.
+4. Run the Python script.
+5. Observe the Chromium browser opening and navigating to Cricbuzz.
+6. Check the terminal for the extracted cricket score.
+7. Verify the screenshot generated in the project directory.
 
 ## 📸 Expected Output
 
 ### Terminal Output
 
-```text
-Starting the Playwright script...
-Current date and time: 2026-12-01 ...
-Launching the Chromium browser...
-Navigating to the Cricbuzz website...
-Waiting for the score element to load...
-Extracting the score...
-Current Score: [Extracted Cricket Score]
-Taking a screenshot of the score...
-Screenshot saved at: cribuzz_score_screenshot.png
-Closing the browser...
-Playwright script completed.
-```
+The terminal displays the following execution messages:
+
+- Starting the Playwright script.
+- Current date and time.
+- Launching the Chromium browser.
+- Navigating to the Cricbuzz website.
+- Waiting for the score element to load.
+- Extracting the score.
+- Displaying the current cricket score.
+- Taking a screenshot.
+- Confirming the screenshot location.
+- Closing the browser.
+- Playwright script completed.
 
 ### Screenshot Output
 
-The screenshot will be saved in the same directory as the Python script.
+The automation captures a screenshot of the Cricbuzz webpage.
 
-```text
-cribuzz_score_screenshot.png
-```
+**Screenshot filename:** `cribuzz_score_screenshot.png`
 
----
+The screenshot is saved in the same directory from which the Python script is executed.
 
 ## 📁 Project Structure
 
@@ -201,32 +104,35 @@ Cricket-Score-Bot/
 └── README.md
 ```
 
----
-
 ## ⚠️ Important Notes
 
-1. The CSS selectors used in this script are specific to Cricbuzz's current website structure.
-2. Website changes may cause the selectors to stop working.
-3. The script uses `headless=False`, which means the Chromium browser remains visible during execution.
-4. Change `headless=False` to `headless=True` to run the automation in the background.
-5. The screenshot captures the entire visible webpage, not just the extracted score.
-6. The script depends on the website loading successfully and the selected elements being available.
-
----
+1. The CSS selectors used in this project are specific to Cricbuzz's website structure.
+2. Website layout changes may cause the selectors to stop working.
+3. The browser is launched in visible mode (`headless=False`).
+4. Headless mode can be enabled to execute the automation in the background.
+5. The screenshot captures the entire visible webpage rather than only the extracted score.
+6. Successful execution depends on internet connectivity and the availability of the targeted webpage elements.
 
 ## 🚀 Future Enhancements
 
 - Extract scores from specific cricket matches.
 - Extract batting and bowling statistics.
-- Store match scores in an Excel or CSV file.
+- Store match scores in Excel or CSV files.
 - Schedule automatic score extraction at regular intervals.
 - Integrate an LLM to generate match summaries.
 - Send automated cricket score updates through email or Telegram.
 
+## 👨‍💻 Project Information
+
+| Field | Details |
+|---|---|
+| Project Name | Cricbuzz Live Score Extraction Bot |
+| Author | Dinesh Kumar |
+| Programming Language | Python |
+| Automation Framework | Playwright |
+| Browser | Chromium |
+| Category | Web Scraping & Browser Automation |
+
 ---
 
-**Author:** Dinesh Kumar
-
-**Project:** Python Browser Automation using Playwright
-
-**Category:** Web Scraping | Browser Automation | Python
+**Skills Demonstrated:** Python Automation | Playwright | Browser Automation | Web Scraping | Data Extraction
